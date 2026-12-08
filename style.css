@@ -1,0 +1,67 @@
+:root{--navy:#0E1B2C;--card:#192B42;--orange:#FF7A1A;--orange-d:#E5650A;--grey:#96A5B9;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--navy);color:var(--white);line-height:1.55;font-size:17px}
+a{color:var(--orange)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header{padding:22px 0}
+.logo{display:flex;align-items:center;gap:12px;font-weight:900;font-size:28px;letter-spacing:-.5px;text-decoration:none;color:var(--white)}
+.logo img{width:40px;height:40px;border-radius:10px}
+.logo span{color:var(--orange)}
+.hero{padding-top:48px;padding-bottom:64px;display:grid;gap:40px;align-items:center}
+@media(min-width:860px){.hero{grid-template-columns:1.1fr .9fr;padding-top:72px;padding-bottom:96px}}
+h1{font-size:clamp(36px,6vw,58px);line-height:1.08;letter-spacing:-1.2px;font-weight:850}
+h1 em{font-style:normal;color:var(--orange)}
+.lead{font-size:19px;color:#C9D3E0;margin:20px 0 30px;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:15px 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:17px;border:2px solid var(--orange);transition:.15s}
+.btn.primary{background:var(--orange);color:var(--white)}
+.btn.primary:hover{background:var(--orange-d);border-color:var(--orange-d)}
+.btn.ghost{color:var(--white)}
+.btn.ghost:hover{background:rgba(255,122,26,.12)}
+.note{margin-top:18px;color:var(--grey);font-size:15px}
+.phone{justify-self:center;width:290px;border-radius:44px;background:#05090F;border:7px solid #2B3B52;padding:26px 16px 22px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.phone .ph-logo{text-align:center;font-weight:900;font-size:22px;margin-bottom:18px}
+.phone .ph-logo span{color:var(--orange)}
+.trip{background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:10px}
+.trip.hot{background:var(--orange)}
+.trip b{display:block;font-size:17px}
+.trip small{color:var(--grey);font-size:13px}
+.trip.hot small{color:#fff}
+.ph-btn{margin-top:14px;background:var(--orange);text-align:center;border-radius:999px;padding:12px;font-weight:700}
+section{padding:72px 0}
+section.alt{background:#0A1522}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.6px;line-height:1.15;margin-bottom:14px}
+.sub{color:#C9D3E0;margin-bottom:36px;max-width:40em}
+.grid3{display:grid;gap:18px}
+@media(min-width:760px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border-radius:22px;padding:26px}
+.num{width:44px;height:44px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-weight:800;font-size:20px;margin-bottom:16px}
+.card h3{font-size:20px;margin-bottom:6px}
+.card p{color:#C9D3E0;font-size:16px}
+.compare{display:grid;gap:12px;max-width:640px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--card);border-radius:18px;padding:18px 22px}
+.row.win{background:var(--orange)}
+.row span{color:#C9D3E0;font-size:15px;text-align:right}
+.row.win span{color:#fff}
+form{background:var(--card);border-radius:24px;padding:28px;max-width:620px;display:grid;gap:16px}
+label{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
+input[type=text],input[type=email]{width:100%;padding:14px 16px;border-radius:14px;border:1px solid #33475F;background:#0E1B2C;color:#fff;font-size:17px}
+input:focus{outline:2px solid var(--orange);border-color:transparent}
+.roles{display:grid;gap:10px}
+@media(min-width:560px){.roles{grid-template-columns:1fr 1fr}}
+.role input{position:absolute;opacity:0}
+.role span{display:block;border:2px solid #33475F;border-radius:16px;padding:14px 16px;cursor:pointer;font-weight:600}
+.role input:checked+span{border-color:var(--orange);background:rgba(255,122,26,.12)}
+.role input:focus-visible+span{outline:2px solid var(--orange)}
+.consent{font-weight:400;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#C9D3E0}
+.consent input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--orange)}
+button{cursor:pointer;font-family:inherit}
+footer{padding:36px 0 48px;color:var(--grey);font-size:14px;border-top:1px solid #1E3048}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer a{color:var(--grey);margin-right:18px}
+.legal{max-width:760px;padding:24px 0 72px}
+.legal h1{font-size:36px;margin-bottom:24px}
+.legal h2{font-size:22px;margin:30px 0 8px}
+.legal p,.legal li{color:#C9D3E0;margin-bottom:10px}
+.legal ul{padding-left:20px}

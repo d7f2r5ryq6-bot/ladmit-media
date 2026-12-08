@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LadMit – Platz teilen. Kosten teilen.</title>
+<meta name="description" content="Jemand fährt sowieso in deine Richtung – und nimmt dein Paket, Möbelstück oder Fahrrad mit. LadMit verbindet dich mit Fahrern in ganz Österreich. Jetzt auf die Warteliste.">
+<meta property="og:title" content="LadMit – Platz teilen. Kosten teilen.">
+<meta property="og:description" content="Jemand fährt sowieso in deine Richtung – und nimmt es mit. Jetzt auf die Warteliste.">
+<meta property="og:image" content="https://ladmit.com/assets/icon.png">
+<meta property="og:url" content="https://ladmit.com/">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/"><img src="assets/icon.png" alt=""><b>Lad<span>Mit</span></b></a></div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <h1>Jemand fährt sowieso in deine Richtung. <em>Und nimmt's mit.</em></h1>
+    <p class="lead">Online ein Sofa gekauft, aber kein passendes Auto? Mit LadMit findest du Fahrer, die ohnehin unterwegs sind und noch Platz haben. Günstiger als eine Umzugsfirma, einfacher als ein Mietwagen.</p>
+    <div class="btns">
+      <a class="btn primary" href="#warteliste" data-role="kunde">Ich will etwas mitschicken</a>
+      <a class="btn ghost" href="#warteliste" data-role="fahrer">Ich fahre und habe Platz</a>
+    </div>
+    <p class="note">Die App startet bald im App Store und bei Google Play. Trag dich jetzt ein und sei von Anfang an dabei.</p>
+  </div>
+  <div class="phone" aria-hidden="true">
+    <div class="ph-logo">Lad<span>Mit</span></div>
+    <div class="trip hot"><b>Linz → Wien</b><small>Sa · 14:00 · Kastenwagen</small></div>
+    <div class="trip"><b>Graz → Wien</b><small>So · 09:30 · Anhänger</small></div>
+    <div class="trip"><b>Wels → Linz</b><small>Mo · 18:00 · Kombi</small></div>
+    <div class="ph-btn">Mitnehmen lassen ✓</div>
+  </div>
+</div>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>So funktioniert LadMit</h2>
+    <p class="sub">Drei Schritte, und dein Möbelstück ist unterwegs.</p>
+    <div class="grid3">
+      <div class="card"><div class="num">1</div><h3>Eintragen</h3><p>Was muss wohin? Abholort, Ziel und Größe angeben – fertig.</p></div>
+      <div class="card"><div class="num">2</div><h3>Fahrer finden</h3><p>Du siehst Fahrten, die ohnehin in deine Richtung gehen, und fragst direkt an.</p></div>
+      <div class="card"><div class="num">3</div><h3>Mitnehmen lassen</h3><p>Der Fahrer nimmt es mit, ihr teilt euch die Kosten. Kein Mietwagen, keine Umzugsfirma.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Drei Wege, ein Sofa</h2>
+    <p class="sub">Für ein einzelnes Möbelstück ist die Antwort einfach.</p>
+    <div class="compare">
+      <div class="row"><b>Umzugsfirma</b><span>teuer für ein einzelnes Stück</span></div>
+      <div class="row"><b>Mietwagen</b><span>abholen, tanken, zurückbringen</span></div>
+      <div class="row win"><b>LadMit</b><span>jemand fährt eh – Kosten teilen</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Du fährst sowieso? Fahr nicht leer.</h2>
+    <p class="sub">Ob Pendler, Kastenwagen oder Anhänger: Trag deine Fahrt ein, nimm etwas mit und teil dir die Spritkosten. Die ersten Fahrer bekommen das Abzeichen „Gründungsfahrer“.</p>
+    <a class="btn primary" href="#warteliste" data-role="fahrer">Als Fahrer vormerken</a>
+  </div>
+</section>
+
+<section id="warteliste">
+  <div class="wrap">
+    <h2>Auf die Warteliste</h2>
+    <p class="sub">Wir melden uns, sobald LadMit in deiner Region startet. Kein Spam, nur eine kurze Nachricht zum Start.</p>
+    <form action="https://formsubmit.co/ladmit.marketing@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="Neue Anmeldung LadMit-Warteliste">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://ladmit.com/danke.html">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <div>
+        <label>Ich möchte …</label>
+        <div class="roles">
+          <label class="role"><input type="radio" name="Rolle" value="Etwas mitschicken" id="r-kunde" required><span>etwas mitschicken</span></label>
+          <label class="role"><input type="radio" name="Rolle" value="Fahrer mit freiem Platz" id="r-fahrer"><span>mitfahren und Platz anbieten</span></label>
+        </div>
+      </div>
+      <div><label for="name">Vorname</label><input type="text" id="name" name="Vorname" autocomplete="given-name" required></div>
+      <div><label for="email">E-Mail</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+      <div><label for="ort">Postleitzahl oder Ort</label><input type="text" id="ort" name="Ort" autocomplete="postal-code" required></div>
+      <label class="consent"><input type="checkbox" name="Einwilligung" value="ja" required><span>Ich bin einverstanden, dass LadMit meine Angaben speichert, um mich über den Start zu informieren. Abmelden geht jederzeit per E-Mail. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
+      <button class="btn primary" type="submit">Jetzt eintragen</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><div>© 2026 LadMit · Platz teilen. Kosten teilen.</div><div><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="mailto:ladmit.marketing@gmail.com">Kontakt</a></div></div></footer>
+
+<script>
+document.querySelectorAll('[data-role]').forEach(function(a){
+  a.addEventListener('click',function(){
+    var r=document.getElementById(a.dataset.role==='fahrer'?'r-fahrer':'r-kunde'); if(r) r.checked=true;
+  });
+});
+</script>
+</body>
+</html>
