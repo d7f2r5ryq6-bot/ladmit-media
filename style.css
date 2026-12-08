@@ -50,7 +50,11 @@ input[type=text],input[type=email]{width:100%;padding:14px 16px;border-radius:14
 input:focus{outline:2px solid var(--orange);border-color:transparent}
 .roles{display:grid;gap:10px}
 @media(min-width:560px){.roles{grid-template-columns:1fr 1fr}}
-.role input{position:absolute;opacity:0}
+.role{position:relative}
+.role input{position:absolute;top:50%;left:16px;width:1px;height:1px;opacity:0}
+.err{display:none;color:#FFB27A;font-size:14px;margin-top:8px}
+.err.show{display:block}
+button[disabled]{opacity:.7}
 .role span{display:block;border:2px solid #33475F;border-radius:16px;padding:14px 16px;cursor:pointer;font-weight:600}
 .role input:checked+span{border-color:var(--orange);background:rgba(255,122,26,.12)}
 .role input:focus-visible+span{outline:2px solid var(--orange)}

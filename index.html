@@ -72,7 +72,7 @@
   <div class="wrap">
     <h2>Auf die Warteliste</h2>
     <p class="sub">Wir melden uns, sobald LadMit in deiner Region startet. Kein Spam, nur eine kurze Nachricht zum Start.</p>
-    <form action="https://formsubmit.co/ladmit.marketing@gmail.com" method="POST">
+    <form id="wl" novalidate action="https://formsubmit.co/ladmit.marketing@gmail.com" method="POST">
       <input type="hidden" name="_subject" value="Neue Anmeldung LadMit-Warteliste">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_next" value="https://ladmit.com/danke.html">
@@ -83,12 +83,14 @@
           <label class="role"><input type="radio" name="Rolle" value="Etwas mitschicken" id="r-kunde" required><span>etwas mitschicken</span></label>
           <label class="role"><input type="radio" name="Rolle" value="Fahrer mit freiem Platz" id="r-fahrer"><span>mitfahren und Platz anbieten</span></label>
         </div>
+        <p class="err" id="err-role">Bitte wähle oben aus, ob du etwas mitschicken oder Platz anbieten möchtest.</p>
       </div>
       <div><label for="name">Vorname</label><input type="text" id="name" name="Vorname" autocomplete="given-name" required></div>
       <div><label for="email">E-Mail</label><input type="email" id="email" name="email" autocomplete="email" required></div>
       <div><label for="ort">Postleitzahl oder Ort</label><input type="text" id="ort" name="Ort" autocomplete="postal-code" required></div>
       <label class="consent"><input type="checkbox" name="Einwilligung" value="ja" required><span>Ich bin einverstanden, dass LadMit meine Angaben speichert, um mich über den Start zu informieren. Abmelden geht jederzeit per E-Mail. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
-      <button class="btn primary" type="submit">Jetzt eintragen</button>
+      <button class="btn primary" type="submit" id="send">Jetzt eintragen</button>
+      <p class="err" id="err-form">Bitte fülle alle Felder aus und bestätige die Einwilligung.</p>
     </form>
   </div>
 </section>
@@ -101,6 +103,15 @@ document.querySelectorAll('[data-role]').forEach(function(a){
   a.addEventListener('click',function(){
     var r=document.getElementById(a.dataset.role==='fahrer'?'r-fahrer':'r-kunde'); if(r) r.checked=true;
   });
+});
+var f=document.getElementById('wl');
+f.addEventListener('submit',function(e){
+  var role=f.querySelector('input[name="Rolle"]:checked');
+  document.getElementById('err-role').classList.toggle('show',!role);
+  var ok=role && f.checkValidity();
+  document.getElementById('err-form').classList.toggle('show',!!role && !ok);
+  if(!ok){e.preventDefault(); (role?f.querySelector(':invalid'):document.getElementById('r-kunde')).closest('div,label').scrollIntoView({behavior:'smooth',block:'center'}); return;}
+  var b=document.getElementById('send'); b.disabled=true; b.textContent='Wird gesendet …';
 });
 </script>
 </body>
