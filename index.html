@@ -72,11 +72,12 @@
   <div class="wrap">
     <h2>Auf die Warteliste</h2>
     <p class="sub">Wir melden uns, sobald LadMit in deiner Region startet. Kein Spam, nur eine kurze Nachricht zum Start.</p>
-    <form id="wl" novalidate action="https://formsubmit.co/ladmit.marketing@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="Neue Anmeldung LadMit-Warteliste">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://ladmit.com/danke.html">
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <div class="card ok" id="ok" hidden><h3>Danke, du bist dabei! 🎉</h3><p>Wir melden uns, sobald LadMit in deiner Region startet. Folg uns bis dahin auf <a href="https://www.tiktok.com/@ladmit.app">TikTok</a> und <a href="https://www.facebook.com/1532159456641648">Facebook</a>.</p></div>
+    <form id="wl" novalidate action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="76b847d4-3b7f-4bbc-8326-9930c4758fe4">
+      <input type="hidden" name="subject" value="Neue Anmeldung LadMit-Warteliste">
+      <input type="hidden" name="from_name" value="LadMit Website">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
       <div>
         <label>Ich möchte …</label>
         <div class="roles">
@@ -91,6 +92,7 @@
       <label class="consent"><input type="checkbox" name="Einwilligung" value="ja" required><span>Ich bin einverstanden, dass LadMit meine Angaben speichert, um mich über den Start zu informieren. Abmelden geht jederzeit per E-Mail. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
       <button class="btn primary" type="submit" id="send">Jetzt eintragen</button>
       <p class="err" id="err-form">Bitte fülle alle Felder aus und bestätige die Einwilligung.</p>
+      <p class="err" id="err-send">Das hat leider nicht geklappt. Bitte versuch es in einer Minute noch einmal oder schreib uns an ladmit.marketing@gmail.com.</p>
     </form>
   </div>
 </section>
@@ -111,7 +113,17 @@ f.addEventListener('submit',function(e){
   var ok=role && f.checkValidity();
   document.getElementById('err-form').classList.toggle('show',!!role && !ok);
   if(!ok){e.preventDefault(); (role?f.querySelector(':invalid'):document.getElementById('r-kunde')).closest('div,label').scrollIntoView({behavior:'smooth',block:'center'}); return;}
+  e.preventDefault();
   var b=document.getElementById('send'); b.disabled=true; b.textContent='Wird gesendet …';
+  document.getElementById('err-send').classList.remove('show');
+  var data=Object.fromEntries(new FormData(f).entries());
+  fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+    .then(function(r){return r.json();})
+    .then(function(j){
+      if(j && j.success){ f.hidden=true; var ok=document.getElementById('ok'); ok.hidden=false; ok.scrollIntoView({behavior:'smooth',block:'center'}); }
+      else { throw new Error('fail'); }
+    })
+    .catch(function(){ b.disabled=false; b.textContent='Jetzt eintragen'; document.getElementById('err-send').classList.add('show'); });
 });
 </script>
 </body>
